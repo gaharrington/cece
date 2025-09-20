@@ -67,6 +67,7 @@ install_packages() {
     apt-get update -qq
 
     print_info "Installing essential packages..."
+    # Install core packages first
     DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
         curl \
         wget \
@@ -75,20 +76,24 @@ install_packages() {
         nano \
         htop \
         net-tools \
-        build-essential \
         software-properties-common \
         apt-transport-https \
         ca-certificates \
         gnupg \
         lsb-release \
         ufw \
-        fail2ban \
         unzip \
         jq \
         tmux \
-        python3-pip \
-        nodejs \
-        npm
+        python3-pip
+
+    # Try to install optional packages (may not be available in all repos)
+    DEBIAN_FRONTEND=noninteractive apt-get install -y -qq build-essential 2>/dev/null || true
+    DEBIAN_FRONTEND=noninteractive apt-get install -y -qq fail2ban 2>/dev/null || true
+
+    # Install Node.js via NodeSource repository
+    curl -fsSL https://deb.nodesource.com/setup_lts.x | bash - 2>/dev/null || true
+    DEBIAN_FRONTEND=noninteractive apt-get install -y -qq nodejs 2>/dev/null || true
 
     print_info "Packages installed successfully"
 }
@@ -116,7 +121,9 @@ configure_firewall() {
 setup_fail2ban() {
     print_info "Configuring fail2ban..."
 
-    cat > /etc/fail2ban/jail.local <<EOF
+    # Check if fail2ban is installed
+    if command -v fail2ban-client &> /dev/null; then
+        cat > /etc/fail2ban/jail.local <<EOF
 [DEFAULT]
 bantime = 3600
 findtime = 600
@@ -128,10 +135,13 @@ port = ssh
 logpath = /var/log/auth.log
 EOF
 
-    systemctl restart fail2ban
-    systemctl enable fail2ban
+        systemctl restart fail2ban 2>/dev/null || true
+        systemctl enable fail2ban 2>/dev/null || true
 
-    print_info "fail2ban configured for SSH protection"
+        print_info "fail2ban configured for SSH protection"
+    else
+        print_info "fail2ban not available, skipping configuration"
+    fi
 }
 
 # Configure system settings

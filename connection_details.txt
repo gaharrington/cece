@@ -1,0 +1,69 @@
+====================================
+CECE SERVER CONNECTION DETAILS
+====================================
+
+Server IP: 64.227.15.231
+Username: cece
+Port: 22
+SSH Key: /Users/greg/.ssh/id_ed25519_cece
+
+Quick Connect Command:
+ssh -i /Users/greg/.ssh/id_ed25519_cece cece@64.227.15.231
+
+Using SSH Config (after setup):
+ssh cece-server
+
+====================================
+TERMIUS SETUP INSTRUCTIONS
+====================================
+
+Method 1: Import Configuration File
+------------------------------------
+1. Open Termius
+2. Go to Settings > Import/Export
+3. Choose "Import from File"
+4. Select either:
+   - termius_import.yaml (recommended)
+   - termius_import.json
+
+Method 2: Manual Configuration
+-------------------------------
+1. Open Termius
+2. Click "+" to add new host
+3. Enter the following:
+   - Label: Cece Server
+   - Address: 64.227.15.231
+   - Port: 22
+   - Username: cece
+4. For Authentication:
+   - Choose "SSH Key"
+   - Import key from: /Users/greg/.ssh/id_ed25519_cece
+5. (Optional) Add tags: digitalocean, cece
+6. Save and connect!
+
+Method 3: Quick Connect URL
+----------------------------
+In Termius, you can use:
+ssh://cece@64.227.15.231:22
+
+Then add your SSH key when prompted.
+
+====================================
+TROUBLESHOOTING
+====================================
+
+If you have connection issues:
+
+1. Verify the server is running:
+   ping 64.227.15.231
+
+2. Check SSH service:
+   ssh -v cece@64.227.15.231
+
+3. Verify your SSH key:
+   ssh-add -l
+
+4. Test with verbose mode:
+   ssh -vvv -i /Users/greg/.ssh/id_ed25519_cece cece@64.227.15.231
+
+====================================

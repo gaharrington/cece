@@ -92,7 +92,7 @@ generate_ssh_key() {
 create_droplet() {
     print_info "Creating DigitalOcean droplet..."
     print_info "  Name: $DROPLET_NAME"
-    print_info "  Size: $DROPLET_SIZE ($6/month)"
+    print_info "  Size: $DROPLET_SIZE (\$6/month)"
     print_info "  Region: $DROPLET_REGION"
     print_info "  Image: $DROPLET_IMAGE"
 
